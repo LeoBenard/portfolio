@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Léo Bénard - Créateur de Contenu Visuel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #e67e22; /* Orange dynamique */
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --text: #333333;
+        }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: var(--text);
+            scroll-behavior: smooth;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo { font-weight: 800; font-size: 1.3rem; color: var(--primary); text-decoration: none; text-transform: uppercase;}
+        .menu a {
+            text-decoration: none;
+            color: var(--primary);
+            margin-left: 25px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        .menu a:hover { color: var(--accent); }
+        .btn-nav {
+            background: var(--accent);
+            color: white !important;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        /* Sections */
+        section { padding: 100px 20px; max-width: 1100px; margin: 0 auto; }
+        h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 60px;
+            color: var(--primary);
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            margin: 15px auto 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            min-height: 90vh;
+            padding-top: 120px;
+        }
+        .hero-text { flex: 1; }
+        .hero-text h1 { font-size: 3.5rem; margin-bottom: 10px; line-height: 1.1; color: var(--primary);}
+        .hero-text h3 { color: var(--accent); margin-bottom: 25px; font-weight: 400; font-size: 1.4rem;}
+        .hero-text p { font-size: 1.1rem; color: #555; margin-bottom: 30px; }
+        
+        .hero-img { flex: 1; text-align: center; position: relative; }
+        .hero-img img {
+            width: 350px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 8px solid var(--white);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Boutons */
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--white);
+            padding: 15px 35px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(44, 62, 80, 0.3); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); margin-left: 10px; }
+        .btn-outline:hover { background: var(--primary); color: white; }
+
+        /* Grilles de projets */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        
+        .card-img-container { position: relative; height: 220px; overflow: hidden; }
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .card:hover .card-img { transform: scale(1.05); }
+        
+        /* Badges Vues Youtube */
+        .badge-views {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,0,0,0.9);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-content { padding: 20px; }
+        .card-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; display: block; color: var(--primary);}
+        .card-desc { font-size: 0.9rem; color: #666; margin-bottom: 15px; display: block;}
+        .card-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem;}
+
+        /* Contact Footer */
+        footer { background: var(--primary); color: white; padding: 60px 20px; text-align: center; }
+        .contact-info { display: flex; justify-content: center; gap: 40px; margin-bottom: 40px; flex-wrap: wrap;}
+        .contact-item { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; }
+        .contact-item a { color: white; text-decoration: none; }
+        .social-links a { font-size: 1.5rem; color: white; margin: 0 15px; transition: color 0.3s; }
+        .social-links a:hover { color: var(--accent); }
+
+        #digital { background: var(--bg-light); }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 100px;}
+            .hero-img img { width: 280px; height: 280px; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .nav-container { flex-direction: column; gap: 15px; padding-bottom: 15px;}
+            .menu a { margin: 0 10px; }
+            .contact-info { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">LÉO BÉNARD</a>
+            <div class="menu">
+                <a href="#videos">Vidéos</a>
+                <a href="#digital">Digital</a>
+                <a href="#print">Print</a>
+                <a href="#contact" class="btn-nav">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="presentation" class="hero">
+        <div class="hero-text">
+            <h1>Créateur de Contenu<br>Visuel & Digital</h1>
+            <h3>Digital • Print • Vidéo • Formation</h3>
+            <p>
+                Expert en conception graphique et production visuelle, je crée des contenus qui « claquent » et servent votre stratégie.
+                De la Suite Adobe au montage vidéo, j'accompagne votre croissance avec créativité et rigueur technique.
+            </p>
+            <a href="./cv-leo-benard.pdf" target="_blank" class="btn"><i class="fas fa-download"></i> Télécharger mon CV</a>
+            <a href="#contact" class="btn btn-outline">Me contacter</a>
+        </div>
+        <div class="hero-img">
+            <img src="https://static.wixstatic.com/media/c91667_6e90631c985046a4aad57cb918dc7d80~mv2.jpg" alt="Léo Bénard">
+        </div>
+    </section>
+
+    <section id="videos">
+        <h2>Vidéos & Stats</h2>
+        <p style="text-align:center; margin-bottom:40px; color:#666;">Sélection de contenus viraux et techniques. +200k vues par vidéo.</p>
+        <div class="gallery-grid">
+            
+            <div class="card">
+                <div class="card-img-container">
+                    <div class="badge-views"><i class="fas fa-eye"></i> 237k Vues</div>
+                    <a href="https://youtu.be/31qYHSuwvVU" target="_blank">
+                        <img src="https://img.youtube.com/vi/31qYHSuwvVU/hqdefault.jpg" class="card-img" alt="Vidéo Youtube">
+                    </a>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Tutoriel & Technique</span>
+                    <span class="card-desc">Vidéo pédagogique sur la Suite Adobe. Expertise technique et montage dynamique.</span>
+                    <a href="https://youtu.be/31qYHSuwvVU" target="_blank" class="card-link">Voir la vidéo →</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-container">
+                    <div class="badge-views"><i class="fas fa-eye"></i> 221k Vues</div>
+                    <a href="https://youtube.com/shorts/BFFO8Rk6638" target="_blank">
+                        <img src="https://img.youtube.com/vi/BFFO8Rk6638/hqdefault.jpg" class="card-img" alt="Short Youtube">
+                    </a>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Format Court / Snack Content</span>
+                    <span class="card-desc">Création de contenu vertical à fort engagement pour réseaux sociaux.</span>
+                    <a href="https://youtube.com/shorts/BFFO8Rk6638" target="_blank" class="card-link">Voir le Short →</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-container">
+                    <div class="badge-views"><i class="fas fa-eye"></i> 93k Vues</div>
+                    <a href="https://youtube.com/shorts/FPuZByYVqys" target="_blank">
+                        <img src="https://img.youtube.com/vi/FPuZByYVqys/hqdefault.jpg" class="card-img" alt="Short Youtube">
+                    </a>
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Storytelling Visuel</span>
+                    <span class="card-desc">Scénarisation et montage rythmé pour maximiser la rétention.</span>
+                    <a href="https://youtube.com/shorts/FPuZByYVqys" target="_blank" class="card-link">Voir le Short →</a>
+                </div>
+            </div>
+
+        </div>
+        <div style="text-align:center; margin-top:30px;">
+            <a href="https://www.youtube.com/@leodranetv" target="_blank" class="btn btn-outline" style="border-radius:30px;">Voir toute la chaîne YouTube</a>
+        </div>
+    </section>
+
+    <section id="digital">
+        <h2>Productions Digitales</h2>
+        <div class="gallery-grid">
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://static.wixstatic.com/media/c91667_30fff58d6ba94ff3a3a46067f1f49d24~mv2.png" class="card-img" style="object-fit:contain; background:#222;" alt="UI Design">
+                </div>
+                <div class="card-content">
+                    <span class="card-title">UI/UX Design</span>
+                    <span class="card-desc">Maquettes de sites web et applications mobiles (Figma / Adobe XD).</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://static.wixstatic.com/media/c91667_99ed7695513e421f8693149e101e14cc~mv2.png" class="card-img" style="object-fit:cover; object-position:top;" alt="Newsletter">
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Emailing & Newsletters</span>
+                    <span class="card-desc">Design et intégration de campagnes CRM (Brevo).</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://static.wixstatic.com/media/c91667_a6c0027c22a54e58a48ce4bff3b407f8~mv2.jpg" class="card-img" alt="Social Media">
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Social Media Ads</span>
+                    <span class="card-desc">Visuels publicitaires optimisés pour la conversion (Meta / Google Ads).</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="print">
+        <h2>Identité & Print</h2>
+        <div class="gallery-grid">
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://static.wixstatic.com/media/c91667_62367a7252a74406aeea7f8ac32658be~mv2_d_5546_2754_s_4_2.png" class="card-img" style="object-fit:contain;" alt="Logo">
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Logos & Branding</span>
+                    <span class="card-desc">Création d'identités visuelles fortes et vectorielles (Illustrator).</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://static.wixstatic.com/media/c91667_cba633831b1e4413afca00c77cc8b9dd~mv2_d_3189_3189_s_4_2.jpg" class="card-img" alt="Print">
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Supports Institutionnels</span>
+                    <span class="card-desc">Mise en page de plaquettes et brochures (InDesign).</span>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://static.wixstatic.com/media/c91667_4ba6c8fd6c9f4629b2063fc8e797e036~mv2.jpg" class="card-img" style="object-fit:cover; object-position:top;" alt="Affiche">
+                </div>
+                <div class="card-content">
+                    <span class="card-title">Affiches & PLV</span>
+                    <span class="card-desc">Communication événementielle et supports grand format.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>Discutons de votre projet</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <a href="tel:+33763946999">07 63 94 69 99</a>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <a href="mailto:leo.benard@live.fr">leo.benard@live.fr</a>
+            </div>
+        </div>
+        <div class="social-links">
+            <a href="https://www.linkedin.com/in/dranecommunication/" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.youtube.com/@leodranetv" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.instagram.com/leo.drane.tv/" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p style="margin-top:40px; font-size:0.8rem; opacity:0.7;">© 2025 Léo Bénard - Portfolio Creative</p>
+    </footer>
+
+</body>
+</html>
